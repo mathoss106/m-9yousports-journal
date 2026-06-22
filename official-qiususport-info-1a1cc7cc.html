@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>球速体育 · 找到你需要的运动窗口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fde9d7 0%, #f9d5b6 50%, #f2c49a 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.2rem;
+            line-height: 1.7;
+            color: #2e241c;
+        }
+
+        .entry-card {
+            max-width: 860px;
+            width: 100%;
+            background: #fffffffc;
+            backdrop-filter: blur(2px);
+            border-radius: 44px 20px 44px 20px;
+            box-shadow: 0 16px 48px -8px rgba(140, 80, 40, 0.25), 0 6px 12px rgba(0,0,0,0.03);
+            padding: 3rem 2.8rem;
+            transition: box-shadow 0.3s ease;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 1.2rem; }
+            .entry-card { padding: 2rem 1.5rem; border-radius: 32px 16px 32px 16px; }
+        }
+
+        .card-label {
+            display: inline-block;
+            background: #efd6bf;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            color: #634c39;
+            font-weight: 500;
+            margin-bottom: 1.4rem;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 620;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: #3e2c1d;
+            margin-bottom: 0.6rem;
+        }
+
+        .subhead {
+            font-size: 1.15rem;
+            color: #7a614b;
+            border-left: 5px solid #e5b68c;
+            padding-left: 1.2rem;
+            margin: 1rem 0 2rem 0;
+            font-weight: 380;
+        }
+
+        p {
+            margin: 1.3rem 0;
+            font-size: 1.02rem;
+            color: #3b2f25;
+        }
+
+        .inset-quote {
+            background: #fbf3ea;
+            padding: 1.6rem 2rem;
+            border-radius: 24px 8px 24px 8px;
+            margin: 2rem 0 1.6rem 0;
+            font-style: normal;
+            border-left: 6px solid #dbaa7e;
+            color: #4b392b;
+            font-size: 1.05rem;
+        }
+
+        .inset-quote::before {
+            content: "💬 ";
+            font-size: 1.3rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem 1.8rem;
+            margin: 2rem 0 1.8rem 0;
+        }
+
+        .feature-item {
+            background: #f8efe7;
+            padding: 0.9rem 1.2rem;
+            border-radius: 40px 12px 40px 12px;
+            font-weight: 440;
+            color: #3d2c1c;
+            font-size: 0.98rem;
+        }
+
+        .feature-item span {
+            display: inline-block;
+            background: #dbaa7e;
+            width: 8px;
+            height: 8px;
+            border-radius: 10px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 500px) {
+            h1 { font-size: 1.8rem; }
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+
+        .faq-mini {
+            background: #f5e7db;
+            border-radius: 28px 10px 28px 10px;
+            padding: 1.4rem 1.8rem;
+            margin: 2rem 0 1.4rem 0;
+        }
+
+        .faq-mini dt {
+            font-weight: 550;
+            margin-top: 0.8rem;
+            color: #4d3827;
+            font-size: 1rem;
+        }
+
+        .faq-mini dt:first-child {
+            margin-top: 0;
+        }
+
+        .faq-mini dd {
+            margin-left: 0.2rem;
+            color: #5d4a39;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed #dccbbc;
+            padding-bottom: 0.6rem;
+        }
+
+        .faq-mini dd:last-child {
+            border-bottom: 0;
+        }
+
+        .access-line {
+            text-align: center;
+            margin: 2.5rem 0 0.2rem;
+            padding-top: 1rem;
+            border-top: 2px solid #eddccc;
+            font-size: 1.08rem;
+        }
+
+        .access-line a {
+            color: #8f5f38;
+            background: #f6e7db;
+            padding: 0.25rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 540;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+            display: inline-block;
+            border: 1px solid #dbb38e;
+        }
+
+        .access-line a:hover {
+            background: #dbaa7e;
+            color: #fcf3ea;
+            border-color: #b48358;
+        }
+
+        .fine-print {
+            margin-top: 2.4rem;
+            font-size: 0.82rem;
+            color: #8b7663;
+            text-align: center;
+            border-top: 1px solid #eee1d4;
+            padding-top: 1.2rem;
+            letter-spacing: 0.3px;
+        }
+
+        .fine-print a {
+            color: #795f4a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .fine-print a:hover {
+            color: #4f3826;
+        }
+    </style>
+</head>
+<body>
+<div class="entry-card">
+    <div class="card-label">👋 初次见面 · 快速定位</div>
+    
+    <h1>球速体育 · 从名字就能感受到的明朗</h1>
+    
+    <div class="subhead">哪怕只是扫一眼，你也知道这里和运动资讯、赛事节奏有关——干净、直接、不绕弯。</div>
+
+    <p>
+        不是每个网站都需要用复杂口号来证明自己。当你打开页面，看到<a href="https://official-qiususport.com" style="font-weight:550; color:#8f5f38; text-decoration:none; border-bottom:2px solid #e5b68c;">球速体育</a>这个名字，基本已经能猜到它的方向：围绕体育动态、比赛信息以及运动相关的服务展开。对于想快速判断“这个网站对我有没有用”的人来说，这种直观反而省心。
+    </p>
+
+    <p>
+        很多用户习惯先看名字再决定要不要深入了解。<strong>球速体育</strong> 就处在这个“一眼识别”的区间里——没有模棱两可的后缀，也不用费力猜测。网站从内容组织到视觉引导，都保持着这种节奏感。
+    </p>
+
+    <div class="inset-quote">
+        一位经常浏览体育站点的朋友说：“我点开一个网站，三秒内找不到重点就会关掉。<strong>球速体育</strong> 属于那种扫一眼就知道有没有我想要的东西的类型。”
+    </div>
+
+    <p>
+        如果你也习惯先确认“这地方是干什么的”，那么这里给出的答案很直接：围绕体育运动场景，提供资讯、数据或相关服务的窗口。没有复杂的层级，也没有过度的包装。内容本身是主角，而设计只是帮助阅读的背景。
+    </p>
+
+    <div class="feature-grid">
+        <div class="feature-item"><span></span> 赛事节奏 · 比分变化</div>
+        <div class="feature-item"><span></span> 运动项目 · 资讯整理</div>
+        <div class="feature-item"><span></span> 界面克制 · 减少干扰</div>
+        <div class="feature-item"><span></span> 多端适配 · 阅读顺手</div>
+    </div>
+
+    <p>
+        体育运动本来就有很强的时效性和场景感。无论是早晨快速浏览比赛结果，还是想找个地方看看近期的赛事安排，一个干净、指向明确的站点能帮你省下不少时间。<a href="https://official-qiususport.com" style="font-weight:520; color:#7f5b3f; text-decoration:underline; text-underline-offset:3px;">球速体育</a> 就是照着这个逻辑来构建的。
+    </p>
+
+    <div class="faq-mini">
+        <dl>
+            <dt>❓ 球速体育 适合哪些人？</dt>
+            <dd>平常关注运动赛事、喜欢快速获取体育信息的人，或者只是路过想看看近期有什么比赛。</dd>
+            <dt>❓ 内容偏向什么类型？</dt>
+            <dd>以运动和赛事为主线，涵盖资讯、动态与基础数据，不堆砌无关内容。</dd>
+            <dt>❓ 怎么快速开始浏览？</dt>
+            <dd>直接访问网站即可，首页内容会帮你理清主要板块。不需要注册也能看到大部分内容。</dd>
+        </dl>
+    </div>
+
+    <p>
+        当然，每个网站都有自己不断打磨的过程。<strong>球速体育</strong> 目前的方向是保持内容与体验的平衡，让来的人能看懂、能用，而不是被花哨的界面分散注意力。如果你也喜欢这种实在的交流感，不妨自己逛一圈看看。
+    </p>
+
+    <div class="access-line">
+        <a href="https://official-qiususport.com">球速体育</a> 
+        <span style="color:#846e58; margin-left: 8px; font-size:0.95rem;">—— 直达站点 · 浏览即知</span>
+    </div>
+
+    <div class="fine-print">
+        本页为介绍性说明，内容仅供了解网站定位。所有信息以 <a href="https://official-qiususport.com">球速体育</a> 实际发布为准。
+    </div>
+</div>
+</body>
+</html>
